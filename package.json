@@ -1,0 +1,25 @@
+{
+  "name": "frida_wolfonline",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "frida-compile src/index.ts -o dist/agent.js -w",
+    "build": "frida-compile src/index.ts -o dist/agent.js -c",
+    "spawn": "frida -U -f com.hanaGames.WolfOnline -l dist/agent.js",
+    "attach": "frida -U -n \"Wolf Online\" -l dist/agent.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/frida-gum": "^19.0.1",
+    "@types/node": "^24.5.2",
+    "frida-compile": "^19.0.4",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "frida-il2cpp-bridge": "^0.12.1",
+    "translate": "^3.0.1"
+  }
+}
